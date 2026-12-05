@@ -7,6 +7,7 @@ import { work } from '../lib/content'
 import { Diagram, type DiagramName } from './Diagrams'
 import { ask } from './Ask'
 import { track } from '../lib/track'
+import { cairoOffset } from '../lib/cairo'
 
 type Media = { image?: string; diagram?: DiagramName }
 
@@ -101,7 +102,7 @@ function useCairoTime() {
     const now = new Date()
     const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(now)
     const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(now)) % 24
-    return { time, working: hour >= WORK_START && hour < WORK_END }
+    return { time, working: hour >= WORK_START && hour < WORK_END, offset: cairoOffset(now) }
   }
   const [state, setState] = useState(read)
   useEffect(() => {
@@ -112,7 +113,7 @@ function useCairoTime() {
 }
 
 export function Hero() {
-  const { time, working } = useCairoTime()
+  const { time, working, offset } = useCairoTime()
 
   // Warm the cache so previews never pop in empty.
   useEffect(() => {
@@ -135,7 +136,7 @@ export function Hero() {
 
       <ul className="glance" aria-label="At a glance">
         {site.glance.map((g) => (
-          <li key={g}>{g}</li>
+          <li key={g}>{g === site.place ? `${g} (${offset})` : g}</li>
         ))}
       </ul>
 
@@ -163,7 +164,7 @@ export function Hero() {
         </span>
         {trendow && (
           <span>
-            Building{' '}
+            {trendow.role ? `${trendow.role} of` : 'Building'}{' '}
             <PreviewLink href={trendow.url} media={{ image: trendow.frame?.image }}>TRENDOW</PreviewLink>
           </span>
         )}

@@ -3,15 +3,17 @@ import { ask } from '../components/Ask'
 import { offers } from '../content/help'
 import { site } from '../content/site'
 import { useTitle } from '../lib/useTitle'
+import { useCairoOffset } from '../lib/cairo'
 
 export const hireTitle = 'Hire a senior software engineer or consultant'
 
 export function Hire() {
   useTitle(hireTitle)
+  const offset = useCairoOffset()
   return (
     <ArticleShell meta="Hire" title={hireTitle} titleClassName="text-balance text-[20px] font-medium leading-snug">
       <p>
-        I’m Ahmad Saleh, a senior software engineer in Cairo (UTC+3) with 5+ years building production web platforms in React, TypeScript, Node.js and Python on AWS and GCP.
+        I’m Ahmad Saleh, a senior software engineer in Cairo ({offset}) with 5+ years building production web platforms in React, TypeScript, Node.js and Python on AWS and GCP.
         I’m open to full-time roles, remote or with relocation, and to consulting engagements.
       </p>
 

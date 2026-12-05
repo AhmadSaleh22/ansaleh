@@ -13,8 +13,8 @@ export const site = {
   goatcounter: 'ahmadsaleh',
   /** Shown in the bar that appears after scrolling. */
   availability: 'Open to full-time roles and consulting',
-  /** The at-a-glance line under the intro. */
-  glance: ['5+ years', 'React, TypeScript, Node.js, Python', 'AWS & GCP', 'Cairo (UTC+3)', 'Remote or relocation'],
+  /** The at-a-glance line under the intro. The item equal to `place` gets Cairo's live UTC offset added, e.g. "Cairo (UTC+2)". */
+  glance: ['5+ years', 'React, TypeScript, Node.js, Python', 'AWS & GCP', 'Cairo', 'Remote or relocation'],
   bio: {
     short:
       'I’ve spent 5+ years building and running cloud-based systems for payroll, finance, healthcare and SaaS. Most of my work starts away from the keyboard: I interview the people who will use the software and watch how they work, then build what they need.',

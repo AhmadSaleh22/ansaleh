@@ -34,7 +34,7 @@ const items: GalleryItem[] = [
     .map((p) => ({
       key: p.name,
       title: p.frame!.title,
-      byline: `${p.name} · ${p.frame!.stack}`,
+      byline: [p.name, p.role, p.frame!.stack].filter(Boolean).join(' · '),
       href: p.url,
       external: true,
       cover: p.frame!.image,

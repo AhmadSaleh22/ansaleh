@@ -33,6 +33,8 @@ export function ProjectsList() {
                 </span>
                 <span className="project-desc">{p.description}</span>
                 <span className="project-meta">
+                  {p.role && <span>{p.role}</span>}
+                  {p.role && <span aria-hidden>·</span>}
                   {p.frame?.stack && <span>{p.frame.stack}</span>}
                   {p.frame?.stack && <span aria-hidden>·</span>}
                   <span className="project-host">

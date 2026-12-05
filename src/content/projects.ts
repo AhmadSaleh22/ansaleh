@@ -3,6 +3,8 @@ export type Project = {
   description: string
   url: string
   status?: string
+  /** My role. Shown under the project in the Projects list and the Work gallery, and in the TRENDOW line on the home page. */
+  role?: string
   /** Add this to show the project as a frame in the Work gallery. */
   frame?: {
     title: string
@@ -20,9 +22,10 @@ const gh = 'https://github.com/AhmadSaleh22/'
 export const projects: Project[] = [
   {
     name: 'TRENDOW',
-    description: 'Restaurant operating system for MENA: point of sale, kitchen display, stock and cash drawer, in Arabic and English. Tech lead, team of 3.',
+    description: 'Restaurant operating system for MENA: point of sale, kitchen display, stock and cash drawer, in Arabic and English. Team of 3.',
     url: 'https://github.com/AhmedShantti/ros-frontend',
     status: 'In progress',
+    role: 'Founder and tech lead',
     frame: { title: 'A restaurant operating system, from order to stock', stack: 'Next.js, TypeScript, Zustand', image: '/work/trendow-home.jpg' },
   },
   {
@@ -39,9 +42,9 @@ export const projects: Project[] = [
   },
   {
     name: 'JobCopilot',
-    description: 'Event-driven job matching on GCP Pub/Sub and Cloud Run with LLM CV parsing.',
+    description: 'Phase 1: event-driven job matching on Pub/Sub and Cloud Run. Phase 2: RAG over CVs (OCR, section-aware chunking, hybrid keyword and vector search, a reranker), evaluated on expected chunks.',
     url: gh + 'job-copilot',
     status: 'In progress',
-    frame: { title: 'Job matching as three services talking over Pub/Sub', stack: 'TypeScript, GCP', diagram: 'jobcopilot' },
+    frame: { title: 'Job matching over Pub/Sub, then RAG over CVs', stack: 'TypeScript, Python, GCP', diagram: 'jobcopilot' },
   },
 ]
