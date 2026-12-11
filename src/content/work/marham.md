@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 9
 title: Rebuilding a MedTech site around how clinics work
 company: Marham Care
 role: Software Engineer (part-time)

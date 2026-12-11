@@ -1,7 +1,18 @@
-import { projects } from '../content/projects'
+import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { projects, type Project } from '../content/projects'
 import { Diagram } from './Diagrams'
 
 const host = (url: string) => (url.includes('github.com') ? 'GitHub' : new URL(url).hostname.replace(/^www\./, ''))
+
+/** A project with a case study opens it here; the rest open their repository or site in a new tab. */
+function Row({ p, children }: { p: Project; children: ReactNode }) {
+  return p.caseStudy ? (
+    <Link to={`/work/${p.caseStudy}`} viewTransition className="project-row">{children}</Link>
+  ) : (
+    <a href={p.url} target="_blank" rel="noopener noreferrer" className="project-row">{children}</a>
+  )
+}
 
 export function ProjectsList() {
   return (
@@ -10,7 +21,7 @@ export function ProjectsList() {
         const live = p.status?.toLowerCase() === 'in progress'
         return (
           <li key={p.name}>
-            <a href={p.url} target="_blank" rel="noopener noreferrer" className="project-row">
+            <Row p={p}>
               <span className="project-thumb" aria-hidden>
                 {p.frame?.image ? (
                   <img src={p.frame.image} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
@@ -38,14 +49,14 @@ export function ProjectsList() {
                   {p.frame?.stack && <span>{p.frame.stack}</span>}
                   {p.frame?.stack && <span aria-hidden>·</span>}
                   <span className="project-host">
-                    {host(p.url)}
+                    {p.caseStudy ? 'Case study' : host(p.url)}
                     <svg viewBox="0 0 16 16" aria-hidden>
-                      <path d="M5 11L11 5M6 5h5v5" />
+                      {p.caseStudy ? <path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5" /> : <path d="M5 11L11 5M6 5h5v5" />}
                     </svg>
                   </span>
                 </span>
               </span>
-            </a>
+            </Row>
           </li>
         )
       })}

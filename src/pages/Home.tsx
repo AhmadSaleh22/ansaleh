@@ -23,7 +23,15 @@ export function Home() {
         <Bio />
       </Section>
 
-      <Section id="work" title="Work">
+      <Section
+        id="work"
+        title="Work"
+        action={
+          <Link to="/work" viewTransition className="link text-muted hover:text-fg">
+            All work
+          </Link>
+        }
+      >
         <Gallery />
       </Section>
 

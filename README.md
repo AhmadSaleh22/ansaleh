@@ -11,9 +11,9 @@ npm run build    # static files in dist/
 ## Structure
 
 ```
-src/content/   work/*.md, notes/*.md, projects.ts, books.ts, site.ts
+src/content/   work/*.md, notes/*.md, showcase.ts, projects.ts, books.ts, site.ts
 src/components/  Gallery, Bio, Library, Prose, ...
-src/pages/     Home, WorkPage, NotePage, NotFound
+src/pages/     Home, WorkIndex, WorkPage, NotePage, NotFound
 src/styles/    global.css  (design tokens, dark mode, prose rules)
 public/        fonts, books/, work/, notes/ (images and videos)
 ```
@@ -30,6 +30,21 @@ Files starting with `_` are ignored. The Notes section appears on the home page 
 ## Add a case study
 
 Each file in `src/content/work/` is one gallery frame and one page at `/work/<file-name>`. Copy an existing file. Front matter: `order` (position in the gallery), `title`, `company`, `role`, `period`, and `figure` / `figureLabel` (the result shown in a frame that has no media yet).
+
+Add `summary: …` to set the page's description for search engines and link previews.
+
+All case studies are listed at `/work`, with filters for products, websites and work at companies.
+
+## Add an interactive case study
+
+A case study with real screens gets a viewer instead of a single image: tabs for each screen, a browser and a phone side by side, English and Arabic, light and dark, and the presentation slides with a full-screen view.
+
+1. Write the case study as usual in `src/content/work/<slug>.md`.
+2. Put the images in `public/work/<slug>/`: full-page captures (`d-<screen>.webp` for desktop, `m-<screen>.webp` for the phone, with `-en` / `-ar` when there are two languages), app screens, and `slide-01.webp` onwards.
+3. Add an entry with the same `slug` to `src/content/showcase.ts`: facts (role, team, stack, live link), the figures under the viewer, the screens and their one-line notes, and the slides.
+4. Add each new image to `src/content/showcase-media.json`: its width, height and the colour along its top edge (`dark` is true when that colour is dark, so the phone's status bar turns white). Add `"capped": true` to a full-page capture that stops before the end of the page.
+
+A screen can be a scrollable page (`page`), a phone app screen (`app`), or a scroll-driven page captured frame by frame (`scrub`), which the viewer plays with a slider. The category in `showcase.ts` (`product` or `website`) sets its filter on `/work`; case studies without an entry count as work at companies.
 
 ## Add a gallery image or video
 
@@ -48,7 +63,7 @@ The Experience list on the home page comes from `src/content/experience.ts`. Kee
 
 ## Add a project to the gallery
 
-Projects live in `src/content/projects.ts`. Give one a `frame` and it also appears in the Work gallery after the case studies, linking to its GitHub repo:
+Projects live in `src/content/projects.ts`. Give one a `frame` and it also appears in the Work gallery after the case studies, linking to its GitHub repo. A project with `caseStudy: '<slug>'` links to that case study instead and leaves the gallery to it:
 
 ```ts
 frame: { title: '…', stack: 'Next.js, NestJS', image: '/work/serveo-home.jpg' }

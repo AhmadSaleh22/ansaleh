@@ -117,7 +117,7 @@ export function Hero() {
 
   // Warm the cache so previews never pop in empty.
   useEffect(() => {
-    for (const src of [mediaForWork('eddekhar').image, trendow?.frame?.image]) {
+    for (const src of [mediaForWork('eddekhar').image, trendow?.caseStudy ? mediaForWork(trendow.caseStudy).image : trendow?.frame?.image]) {
       if (src) new Image().src = src
     }
   }, [])
@@ -165,7 +165,11 @@ export function Hero() {
         {trendow && (
           <span>
             {trendow.role ? `${trendow.role} of` : 'Building'}{' '}
-            <PreviewLink href={trendow.url} media={{ image: trendow.frame?.image }}>TRENDOW</PreviewLink>
+            {trendow.caseStudy ? (
+              <PreviewLink to={`/work/${trendow.caseStudy}`} media={{ image: mediaForWork(trendow.caseStudy).image ?? trendow.frame?.image }}>TRENDOW</PreviewLink>
+            ) : (
+              <PreviewLink href={trendow.url} media={{ image: trendow.frame?.image }}>TRENDOW</PreviewLink>
+            )}
           </span>
         )}
       </p>

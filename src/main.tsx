@@ -19,6 +19,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'hire', element: <Hire /> },
+      { path: 'work', lazy: async () => ({ Component: (await import('./pages/WorkIndex')).WorkIndex }) },
       // Markdown rendering only loads when a case study or note is opened.
       { path: 'work/:slug', lazy: async () => ({ Component: (await import('./pages/WorkPage')).WorkPage }) },
       { path: 'experience/:slug', lazy: async () => ({ Component: (await import('./pages/ExperiencePage')).ExperiencePage }) },

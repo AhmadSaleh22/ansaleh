@@ -15,7 +15,7 @@ export type GalleryItem = {
   figureLabel?: string
 }
 
-/** Case studies, then projects that have a frame. */
+/** Case studies, then projects that have a frame and no case study of their own. */
 const items: GalleryItem[] = [
   ...work.map((w) => ({
     key: w.slug,
@@ -30,7 +30,7 @@ const items: GalleryItem[] = [
     figureLabel: w.figureLabel,
   })),
   ...projects
-    .filter((p) => p.frame)
+    .filter((p) => p.frame && !p.caseStudy)
     .map((p) => ({
       key: p.name,
       title: p.frame!.title,

@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 8
 title: Job matching that answers in under a second
 company: G-Gateway
 role: Full Stack Developer (contract)

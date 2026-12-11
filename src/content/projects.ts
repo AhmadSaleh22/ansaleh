@@ -5,6 +5,8 @@ export type Project = {
   status?: string
   /** My role. Shown under the project in the Projects list and the Work gallery, and in the TRENDOW line on the home page. */
   role?: string
+  /** Slug of a case study in src/content/work. The project then links there and leaves the gallery to the case study. */
+  caseStudy?: string
   /** Add this to show the project as a frame in the Work gallery. */
   frame?: {
     title: string
@@ -26,13 +28,15 @@ export const projects: Project[] = [
     url: 'https://github.com/AhmedShantti/ros-frontend',
     status: 'In progress',
     role: 'Founder and tech lead',
-    frame: { title: 'A restaurant operating system, from order to stock', stack: 'Next.js, TypeScript, Zustand', image: '/work/trendow-home.jpg' },
+    caseStudy: 'trendow',
+    frame: { title: 'A restaurant operating system, from order to stock', stack: 'Next.js, TypeScript, Zustand', image: '/work/trendow/cover.jpg' },
   },
   {
-    name: 'OffBrand',
+    name: 'Off Brands',
     description: 'Luxury fashion marketplace with a retail store and a dropshipping platform for merchants, plus checkout, orders and an admin.',
     url: gh + 'full-stack-offbrand',
-    frame: { title: 'A luxury fashion store with a dropshipping side', stack: 'Next.js, NestJS, Prisma', image: '/work/offbrand-home.jpg' },
+    caseStudy: 'off-brands',
+    frame: { title: 'A luxury fashion store with a dropshipping side', stack: 'Next.js, NestJS, Prisma', image: '/work/off-brands/cover.jpg' },
   },
   {
     name: 'Requirements classifier',

@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 10
 title: Finding out why active users weren’t buying
 company: Easy-Sales AI
 role: Software Engineer (while completing B.Sc.)

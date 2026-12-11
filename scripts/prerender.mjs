@@ -129,13 +129,21 @@ written.push(
   }),
 )
 
+written.push(
+  page({
+    path: '/work',
+    title: 'Work',
+    description: 'Case studies by Ahmad Saleh: products designed and built end to end, websites for clients, and systems built inside companies, each with its real screens.',
+  }),
+)
+
 for (const w of markdown('work')) {
   const result = [w.figure, w.figureLabel].filter(Boolean).join(' ')
   written.push(
     page({
       path: `/work/${w.slug}`,
       title: w.title,
-      description: `Case study: ${w.company}, ${w.role}. ${result ? result.charAt(0).toUpperCase() + result.slice(1) + '.' : ''}`.trim(),
+      description: w.summary || `Case study: ${w.company}, ${w.role}. ${result ? result.charAt(0).toUpperCase() + result.slice(1) + '.' : ''}`.trim(),
       image: w.cover || '/og.png',
       type: 'article',
     }),

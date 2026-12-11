@@ -5,6 +5,8 @@ import { work } from '../lib/content'
 import { useTitle } from '../lib/useTitle'
 import { Diagram } from '../components/Diagrams'
 import { NextStep } from '../components/NextStep'
+import { CaseStudy } from '../components/CaseStudy'
+import { showcaseBySlug } from '../content/showcase'
 
 export function WorkPage() {
   const { slug } = useParams()
@@ -12,6 +14,8 @@ export function WorkPage() {
   const item = work[index]
   useTitle(item?.title)
   if (!item) return <Navigate to="/404" replace />
+  const sc = showcaseBySlug[item.slug]
+  if (sc) return <CaseStudy item={item} sc={sc} number={index + 1} next={work[(index + 1) % work.length]} />
   // A video carries its cover as the markdown title, so Prose can use it as the poster.
   const media = item.video
     ? `![](${item.video}${item.cover ? ` "${item.cover}"` : ''})`
@@ -20,6 +24,7 @@ export function WorkPage() {
       : ''
   return (
     <ArticleShell
+      back="/work"
       meta={`Case study #${index + 1} · ${item.period}`}
       title={item.title}
       byline={`${item.company} · ${item.role}`}

@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 3
 title: Production planning that operators finish in half the time
 company: Syntax
 role: Frontend Lead

@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 5
 title: A payroll ERP mapped with the people who run payroll
 company: Eddekhar
 role: Full Stack Mobile Engineer
