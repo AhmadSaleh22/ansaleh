@@ -124,7 +124,6 @@ written.push(
       provider: { '@id': `${SITE_URL}/#person` },
       areaServed: 'Worldwide',
       serviceType: ['Software engineering', 'Web application development', 'Engineering consulting', 'CI/CD and release quality'],
-      email: 'dev.ahmadsaleh@gmail.com',
     },
   }),
 )

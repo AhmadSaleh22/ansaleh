@@ -2,6 +2,7 @@ import { ArticleShell } from '../components/ArticleShell'
 import { ask } from '../components/Ask'
 import { offers } from '../content/help'
 import { site } from '../content/site'
+import { EmailLink } from '../components/EmailLink'
 import { useTitle } from '../lib/useTitle'
 import { useCairoOffset } from '../lib/cairo'
 
@@ -50,7 +51,7 @@ export function Hire() {
       <div className="mt-10 flex flex-wrap gap-x-5 gap-y-1">
         <button type="button" className="link text-fg" onClick={() => ask()}>Work with me</button>
         {site.booking && <a className="link" href={site.booking} target="_blank" rel="noopener noreferrer">Book a call</a>}
-        <a className="link select-all" href={`mailto:${site.email}`}>{site.email}</a>
+        <EmailLink className="link select-all" />
         <a className="link" href={site.cv}>CV (PDF)</a>
       </div>
     </ArticleShell>

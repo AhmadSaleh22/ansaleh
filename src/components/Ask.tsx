@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { site } from '../content/site'
+import { emailAddress, emailShown, site } from '../content/site'
 import { track } from '../lib/track'
 
 /**
@@ -162,7 +162,7 @@ export function AskLayer() {
       .trim()
 
   const subject = () => (open?.topic ? `${current.subject}: ${open.topic}` : current.subject)
-  const mailto = () => `mailto:${site.email}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`
+  const mailto = () => `mailto:${emailAddress()}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`
 
   const send = async () => {
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
@@ -367,7 +367,7 @@ export function AskLayer() {
                   </div>
                   {status === 'error' ? (
                     <p className="mt-3 text-[12px] text-accent" role="alert">
-                      That didn’t go through. Use your email app instead, or write to {site.email}.
+                      That didn’t go through. Use your email app instead, or write to {emailShown}.
                     </p>
                   ) : (
                     <p className="mt-3 text-[12px] text-muted">

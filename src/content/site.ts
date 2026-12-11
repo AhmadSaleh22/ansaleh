@@ -2,7 +2,11 @@ export const site = {
   name: 'Ahmad Saleh',
   title: 'Senior Software Engineer',
   place: 'Cairo',
-  email: 'dev.ahmadsaleh@gmail.com',
+  /**
+   * Kept in two parts and shown as "name (at) domain", so bots that scan pages and code for
+   * addresses don't find it. emailAddress() joins it when someone clicks.
+   */
+  email: { user: 'dev.ahmadsaleh', domain: 'gmail.com' },
   github: 'https://github.com/AhmadSaleh22',
   linkedin: 'https://www.linkedin.com/in/ahmadnsaleh',
   /** PDF in public/. Replace the file to update the CV everywhere. */
@@ -27,3 +31,9 @@ export const site = {
     ],
   },
 }
+
+/** The address as the page shows it. */
+export const emailShown = `${site.email.user} (at) ${site.email.domain}`
+
+/** The real address, built only when it is needed. */
+export const emailAddress = () => [site.email.user, site.email.domain].join('@')

@@ -11,6 +11,7 @@ import { Section } from '../components/Section'
 import { notes } from '../lib/content'
 import { experience } from '../content/experience'
 import { site } from '../content/site'
+import { EmailLink } from '../components/EmailLink'
 import { useTitle } from '../lib/useTitle'
 
 export function Home() {
@@ -73,7 +74,7 @@ export function Home() {
       <footer className="mt-24 flex flex-wrap gap-x-5 gap-y-1 text-muted">
         <Link className="link text-fg" to="/hire" viewTransition>Hire me</Link>
         <button type="button" className="link text-fg" onClick={() => ask()}>Work with me</button>
-        <a className="link select-all" href={`mailto:${site.email}`}>{site.email}</a>
+        <EmailLink className="link select-all" />
         <a className="link" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a className="link" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <span className="ml-auto">{site.place}</span>
