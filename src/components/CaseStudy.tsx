@@ -6,6 +6,7 @@ import { ShowcaseViewer } from './Showcase'
 import { Slides } from './Slides'
 import { Prose } from './Prose'
 import { NextStep } from './NextStep'
+import { media } from '../content/showcase-media'
 
 /** A product case study: facts, the interactive viewer, figures, the write-up, then the slides. */
 export function CaseStudy({ item, sc, number, next }: { item: Work; sc: Showcase; number: number; next?: Work }) {
@@ -49,6 +50,12 @@ export function CaseStudy({ item, sc, number, next }: { item: Work; sc: Showcase
             {sc.stack.map((s) => <li key={s}>{s}</li>)}
           </ul>
         </header>
+
+        {sc.hero && (
+          <figure className="cs-hero">
+            <img src={sc.hero.src} alt={sc.hero.alt} width={media[sc.hero.src]?.w} height={media[sc.hero.src]?.h} decoding="async" fetchPriority="high" />
+          </figure>
+        )}
 
         <div className="mt-14 px-4">
           <ShowcaseViewer sc={sc} />

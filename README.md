@@ -23,7 +23,7 @@ public/        fonts, books/, work/, notes/ (images and videos)
 1. Copy `src/content/notes/_example.md` to e.g. `src/content/notes/watch-them-work.md`. The file name becomes the address `/notes/watch-them-work`.
 2. Fill in `title`, `date` (YYYY-MM-DD) and an optional `summary`, then write below.
 3. `##` is a section title (accent red), `###` a grey sub-label.
-4. Images and videos: put them in `public/notes/` and write `![Caption](/notes/file.jpg)` (`.mp4` and `.webm` work too). They break out to 880px.
+4. Images and videos: put them in `public/notes/` and write `![Caption](/notes/file.jpg)` (`.mp4` and `.webm` work too). They break out to 880px, or to 1080px with the title `"wide"`: `![Caption](/work/rofqa/slide-03.webp "wide")`.
 
 Files starting with `_` are ignored. The Notes section appears on the home page once one note exists. Note numbers follow date order, oldest first.
 
@@ -44,7 +44,7 @@ A case study with real screens gets a viewer instead of a single image: tabs for
 3. Add an entry with the same `slug` to `src/content/showcase.ts`: facts (role, team, stack, live link), the figures under the viewer, the screens and their one-line notes, and the slides.
 4. Add each new image to `src/content/showcase-media.json`: its width, height and the colour along its top edge (`dark` is true when that colour is dark, so the phone's status bar turns white). Add `"capped": true` to a full-page capture that stops before the end of the page.
 
-A screen can be a scrollable page (`page`), a phone app screen (`app`), or a scroll-driven page captured frame by frame (`scrub`), which the viewer plays with a slider. The category in `showcase.ts` (`product` or `website`) sets its filter on `/work`; case studies without an entry count as work at companies.
+A screen can be a scrollable page (`page`), a phone app screen (`app`), or a scroll-driven page captured frame by frame (`scrub`), which the viewer plays with a slider. Add `hero: { src, alt }` to show one board at full width under the header, before the viewer. The category in `showcase.ts` (`product` or `website`) sets its filter on `/work`; case studies without an entry count as work at companies.
 
 ## Add a gallery image or video
 

@@ -3,7 +3,7 @@ import remarkGfm from 'remark-gfm'
 
 const isVideo = (src?: string) => !!src && /\.(mp4|webm)(\?.*)?$/i.test(src)
 
-/** Markdown with the site's rules: ## accent title, ### grey label, media breaking out to 880px. */
+/** Markdown with the site's rules: ## accent title, ### grey label, media breaking out to 880px (1080px with the title "wide"). */
 export function Prose({ children }: { children: string }) {
   return (
     <div className="prose">
@@ -16,11 +16,13 @@ export function Prose({ children }: { children: string }) {
             if (only && only.type === 'element' && only.tagName === 'img') return <>{children}</>
             return <p {...rest}>{children}</p>
           },
+          // The title "wide" widens a figure to 1080px, for presentation boards.
           img({ src, alt, title }) {
+            const wide = title === 'wide'
             return (
-              <figure className="prose-figure">
+              <figure className={wide ? 'prose-figure prose-figure--wide' : 'prose-figure'}>
                 {isVideo(src) ? (
-                  <video src={src} poster={title} aria-label={alt} muted loop playsInline controls preload="metadata" />
+                  <video src={src} poster={wide ? undefined : title} aria-label={alt} muted loop playsInline controls preload="metadata" />
                 ) : (
                   <img src={src} alt={alt ?? ''} loading="lazy" decoding="async" />
                 )}

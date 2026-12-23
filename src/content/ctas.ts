@@ -11,6 +11,7 @@ export const ctas: Record<string, string> = {
   marham: 'Want safer releases and a site organised around how your users work?',
   'marham-care': 'Want safer releases and a site organised around how your users work?',
   'al-baab': 'Working with graph data that people need to act on?',
+  rofqa: 'Need an app designed and built, in Arabic and English?',
 }
 
 export const defaultCta = 'Building something like this?'

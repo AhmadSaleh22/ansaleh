@@ -440,6 +440,12 @@ legend { padding: 0; }
   margin-top: 10px; text-align: center;
   font-size: 12.5px; line-height: 1.5; color: var(--text-2);
 }
+.prose-figure--wide { width: min(1080px, calc(100vw - 32px)); margin-block: 2.6em; }
+.prose-figure--wide > :first-child { border-radius: 16px; }
+
+/* A presentation board at full width under a case study's header. */
+.cs-hero { width: min(1080px, calc(100% - 32px)); margin: 56px auto 0; }
+.cs-hero img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--ground); }
 
 /* ---------- Route transitions ---------- */
 ::view-transition-old(root), ::view-transition-new(root) {

@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 2
 title: One sale, nine effects: a restaurant operating system
 company: TRENDOW
 role: Founder and tech lead
